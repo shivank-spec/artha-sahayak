@@ -315,7 +315,7 @@
     var ph = A.AGE_PHOTO;
     return A.AGES.map(function (a) { var k = "age" + a[0].toUpperCase() + a.slice(1), n = A.t(k + "N"), w = a === "senior" ? n : A.t(k); return { photo: ph[a], id: a, attr: a === S0() ? ' aria-current="true"' : "", html: '<span class="ln"><span class="li pane-w">' + w + '</span></span><span class="ln"><span class="li pane-n">' + (a === "senior" ? "&nbsp;" : n) + "</span></span>" }; });
   }
-  function words(p, ms, delay, step) { qsa(".li", p.host).forEach(function (e, i) { if (A.isLite() || !e.animate) return; e.animate([{ transform: "translateY(135%)" }, { transform: "none" }], { duration: A.fast ? 1 : ms, delay: A.fast ? 0 : delay + i * (step || 90), easing: A.CSS_EASE, fill: "backwards" }); }); }
+  function words(p, ms, delay, step) { qsa(".li", p.host).forEach(function (e, i) { function set() { e.parentNode.classList.add("set"); } if (A.isLite() || !e.animate) return set(); e.animate([{ transform: "translateY(135%)" }, { transform: "none" }], { duration: A.fast ? 1 : ms, delay: A.fast ? 0 : delay + i * (step || 90), easing: A.CSS_EASE, fill: "backwards" }).onfinish = set; }); }
   function sheet(kind, title, extra, quick) {
     if (shut) shut.remove();
     shut = D.createElement("div"); shut.className = "shut " + kind + (quick ? " quick" : ""); shut.setAttribute("role", "dialog"); shut.setAttribute("aria-modal", "true"); shut.setAttribute("aria-label", title);
